@@ -79,6 +79,21 @@ define Device/aerohive_hiveap-121
 endef
 TARGET_DEVICES += aerohive_hiveap-121
 
+define Device/hak5_wifi-pineapple-tetra
+  SOC := ar9344
+  DEVICE_VENDOR := Hak5
+  DEVICE_MODEL := WiFi Pineapple TETRA
+  DEVICE_PACKAGES := kmod-usb2 kmod-usb-storage
+  BLOCKSIZE := 512k
+  PAGESIZE := 4096
+  KERNEL_SIZE := 4096k
+  UIMAGE_MAGIC := 0x33373033
+  IMAGES += factory.bin
+  IMAGE/factory.bin := append-kernel | pad-to $$$$(KERNEL_SIZE) | append-ubi
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+endef
+TARGET_DEVICES += hak5_wifi-pineapple-tetra
+
 define Device/domywifi_dw33d
   SOC := qca9558
   DEVICE_VENDOR := DomyWifi
