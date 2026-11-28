@@ -114,14 +114,20 @@
 &eth0 {
 	status = "okay";
 
+	phy-handle = <&swphy0>;
+
 	nvmem-cells = <&macaddr_caldata_6>;
 	nvmem-cell-names = "mac-address";
+
+	gmac-config {
+		device = <&gmac>;
+		switch-phy-swap = <1>;
+		switch-only-mode = <1>;
+	};
 };
 
 &eth1 {
 	status = "okay";
-
-	compatible = "syscon", "simple-mfd";
 
 	nvmem-cells = <&macaddr_caldata_0>;
 	nvmem-cell-names = "mac-address";
