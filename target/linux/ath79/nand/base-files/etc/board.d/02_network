@@ -30,6 +30,9 @@ ath79_setup_interfaces()
 		ucidef_set_interface_lan "eth0"
 		ucidef_set_interface "wan" device "/dev/cdc-wdm0" protocol "qmi"
 		;;
+	hak5,wifi-pineapple-tetra)
+		ucidef_set_interfaces_lan_wan "eth1" "eth0"
+		;;
 	glinet,gl-xe300)
 		ucidef_set_interface_wan "eth1"
 		ucidef_add_switch "switch0" \
